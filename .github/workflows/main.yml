@@ -9,6 +9,8 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.12' }
+      - run: unzip -o Pelerynki.zip -d pel
       - run: gradle build
+        working-directory: pel
       - uses: actions/upload-artifact@v4
-        with: { name: pelerynki, path: build/libs/*.jar }
+        with: { name: pelerynki, path: pel/build/libs/*.jar }
