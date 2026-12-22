@@ -1,31 +1,14 @@
 name: build
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rozpakuj najnowszy projekt
-        run: |
-          Z="larp-extras-projekt.zip"
-          for n in 1 2 3 4 5 6 7 8 9; do
-            if [ -f "larp-extras-projekt ($n).zip" ]; then Z="larp-extras-projekt ($n).zip"; fi
-          done
-          echo "Uzywam: $Z"
-          unzip -q -o "$Z" -d proj
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.12"
-      - name: Build
-        run: gradle build --no-daemon
-        working-directory: proj
+        with: { gradle-version: '8.12' }
+      - run: gradle build
       - uses: actions/upload-artifact@v4
-        with:
-          name: larp-extras
-          path: proj/build/libs/*.jar
+        with: { name: pelerynki, path: build/libs/*.jar }
